@@ -1,0 +1,26 @@
+import { HashRouter, Routes, Route, Navigate } from 'react-router-dom';
+import AppShell from './components/layout/AppShell';
+import FeedPage from './features/feed/FeedPage';
+import PlaygroundPage from './features/playground/PlaygroundPage';
+import HobbiesPage from './features/hobbies/HobbiesPage';
+import CommunityPage from './features/community/CommunityPage';
+import BuddyPage from './features/buddy/BuddyPage';
+import SettingsPage from './features/settings/SettingsPage';
+
+export default function App() {
+  return (
+    <HashRouter>
+      <Routes>
+        <Route element={<AppShell />}>
+          <Route index element={<FeedPage />} />
+          <Route path="playground" element={<PlaygroundPage />} />
+          <Route path="hobbies" element={<HobbiesPage />} />
+          <Route path="community" element={<CommunityPage />} />
+          <Route path="buddy" element={<BuddyPage />} />
+          <Route path="settings" element={<SettingsPage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Route>
+      </Routes>
+    </HashRouter>
+  );
+}
