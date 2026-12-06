@@ -46,6 +46,29 @@ const en = {
   buddy: {
     widgetLabel: 'Open Buddy',
   },
+  topics: {
+    science: 'Science',
+    art: 'Art',
+    coding: 'Coding',
+    psychology: 'Psychology',
+    study: 'Study',
+    photography: 'Photography',
+    sports: 'Sports',
+    music: 'Music',
+    entertainment: 'Entertainment',
+    food: 'Food',
+    technology: 'Technology',
+    lifestyle: 'Lifestyle',
+  },
+  contentType: {
+    video: 'Video',
+    image: 'Photo',
+    article: 'Article',
+  },
+  card: {
+    short: 'Short',
+    minRead: 'min read',
+  },
 };
 
 export default en;

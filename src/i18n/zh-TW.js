@@ -46,6 +46,29 @@ const zhTW = {
   buddy: {
     widgetLabel: '開啟 Buddy',
   },
+  topics: {
+    science: '科學',
+    art: '藝術',
+    coding: '程式設計',
+    psychology: '心理學',
+    study: '學習',
+    photography: '攝影',
+    sports: '運動',
+    music: '音樂',
+    entertainment: '娛樂',
+    food: '美食',
+    technology: '科技',
+    lifestyle: '生活',
+  },
+  contentType: {
+    video: '影片',
+    image: '照片',
+    article: '文章',
+  },
+  card: {
+    short: '短影片',
+    minRead: '分鐘閱讀',
+  },
 };
 
 export default zhTW;
