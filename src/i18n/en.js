@@ -96,6 +96,22 @@ const en = {
       youtube: 'YouTube',
     },
   },
+  hobbies: {
+    choose: 'Pick a starter kit',
+    back: '← All hobbies',
+    kitLabel: 'Starter kit',
+    learn: 'Learn',
+    learnHint: 'Get the big picture first.',
+    watch: 'Watch',
+    watchHint: 'See how it is done.',
+    searchYouTube: 'Search YouTube for beginner videos',
+    try: 'Try',
+    tryHint: 'Put the screen down and do this.',
+    minutes: 'min',
+    connect: 'Connect',
+    connectHint: 'Find people who share this interest.',
+    openCommunity: 'Go to Community',
+  },
 };
 
 export default en;

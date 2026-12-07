@@ -96,6 +96,22 @@ const zhTW = {
       youtube: 'YouTube',
     },
   },
+  hobbies: {
+    choose: '選擇一個入門包',
+    back: '← 所有興趣',
+    kitLabel: '入門包',
+    learn: '了解',
+    learnHint: '先看看整體概念。',
+    watch: '觀看',
+    watchHint: '看看實際怎麼做。',
+    searchYouTube: '在 YouTube 搜尋入門影片',
+    try: '動手試試',
+    tryHint: '放下螢幕,做做看。',
+    minutes: '分鐘',
+    connect: '交流',
+    connectHint: '找到有相同興趣的人。',
+    openCommunity: '前往社群',
+  },
 };
 
 export default zhTW;

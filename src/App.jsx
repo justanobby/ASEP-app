@@ -7,6 +7,7 @@ import CommunityPage from './features/community/CommunityPage';
 import BuddyPage from './features/buddy/BuddyPage';
 import SettingsPage from './features/settings/SettingsPage';
 import ExplorePage from './features/explore/ExplorePage';
+import HobbyKitPage from './features/hobbies/HobbyKitPage';
 
 export default function App() {
   return (
@@ -17,6 +18,7 @@ export default function App() {
           <Route path="explore" element={<ExplorePage />} />
           <Route path="playground" element={<PlaygroundPage />} />
           <Route path="hobbies" element={<HobbiesPage />} />
+          <Route path="hobbies/:hobbyId" element={<HobbyKitPage />} />
           <Route path="community" element={<CommunityPage />} />
           <Route path="buddy" element={<BuddyPage />} />
           <Route path="settings" element={<SettingsPage />} />
