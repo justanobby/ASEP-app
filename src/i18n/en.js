@@ -1,10 +1,11 @@
 const en = {
   app: {
-    name: 'ASEP App', // placeholder: change to your real app name
-    tagline: 'A feed that works for you',
+    name: 'Beyonda',
+    tagline: 'Go beyond the scroll',
   },
   nav: {
     feed: 'Feed',
+    explore: 'Explore',
     playground: 'Playground',
     hobbies: 'Hobbies',
     community: 'Community',
@@ -15,6 +16,10 @@ const en = {
     feed: {
       title: 'Your Feed',
       description: 'A finite, transparent feed that you control.',
+    },
+    explore: {
+      title: 'Explore',
+      description: 'Research anything using trusted sources, with clear and limited results.',
     },
     playground: {
       title: 'Algorithm Playground',
@@ -64,10 +69,32 @@ const en = {
     video: 'Video',
     image: 'Photo',
     article: 'Article',
+    encyclopedia: 'Encyclopedia',
+    paper: 'Paper',
   },
   card: {
     short: 'Short',
     minRead: 'min read',
+    open: {
+      youtube: 'Watch on YouTube',
+      wikipedia: 'Read on Wikipedia',
+    },
+  },
+  explore: {
+    placeholder: 'What are you curious about?',
+    search: 'Search',
+    hint: 'Try: photography, black holes, guitar',
+    loading: 'Searching…',
+    error: "Couldn't reach Wikipedia. Check your connection and try again.",
+    noResults: 'No results found. Try different words.',
+    resultsFor: 'Results for',
+    endOfResults: "That's everything for now. Pick one thing and go try it!",
+    keepExploring: 'Keep exploring on:',
+    links: {
+      google: 'Google',
+      scholar: 'Google Scholar',
+      youtube: 'YouTube',
+    },
   },
 };
 

@@ -1,5 +1,5 @@
 import { useLanguage } from '../../i18n/useLanguage';
-import { getAllContent } from '../../content';
+import { getAllContent } from '../../components/content';
 import ContentCard from '../../components/content/ContentCard';
 
 // Loaded once when the file is first imported.

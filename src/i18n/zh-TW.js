@@ -1,7 +1,7 @@
 const zhTW = {
   app: {
-    name: 'ASEP App',
-    tagline: '讓動態為你服務',
+    name: 'Beyonda',
+    tagline: '跳出無止盡的滑動',
   },
   nav: {
     feed: '動態',
@@ -10,6 +10,7 @@ const zhTW = {
     community: '社群',
     buddy: 'Buddy',
     settings: '設定',
+    explore: '探索',
   },
   sections: {
     feed: {
@@ -35,6 +36,10 @@ const zhTW = {
     settings: {
       title: '設定',
       description: '語言與個人偏好。',
+    },
+    explore: {
+      title: '探索',
+      description: '用可靠的來源查找任何主題,結果有限且一目了然。',
     },
   },
   placeholder: {
@@ -64,10 +69,32 @@ const zhTW = {
     video: '影片',
     image: '照片',
     article: '文章',
+    encyclopedia: '百科',
+    paper: '論文',
   },
   card: {
     short: '短影片',
     minRead: '分鐘閱讀',
+    open: {
+      youtube: '在 YouTube 上觀看',
+      wikipedia: '在維基百科閱讀',
+    },
+  },
+  explore: {
+    placeholder: '你對什麼好奇?',
+    search: '搜尋',
+    hint: '試試:攝影、黑洞、吉他',
+    loading: '搜尋中…',
+    error: '無法連線到維基百科,請檢查網路後再試一次。',
+    noResults: '找不到結果,換個關鍵字試試。',
+    resultsFor: '搜尋結果:',
+    endOfResults: '目前就這些了。選一個,動手試試看吧!',
+    keepExploring: '到其他地方繼續探索:',
+    links: {
+      google: 'Google',
+      scholar: 'Google 學術搜尋',
+      youtube: 'YouTube',
+    },
   },
 };
 
