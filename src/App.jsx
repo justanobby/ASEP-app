@@ -8,6 +8,7 @@ import BuddyPage from './features/buddy/BuddyPage';
 import SettingsPage from './features/settings/SettingsPage';
 import ExplorePage from './features/explore/ExplorePage';
 import HobbyKitPage from './features/hobbies/HobbyKitPage';
+import HobbyFinderPage from './features/hobbies/HobbyFinderPage';
 
 export default function App() {
   return (
@@ -23,6 +24,7 @@ export default function App() {
           <Route path="buddy" element={<BuddyPage />} />
           <Route path="settings" element={<SettingsPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="hobbies/finder" element={<HobbyFinderPage />} />
         </Route>
       </Routes>
     </HashRouter>

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useLanguage } from '../../i18n/useLanguage';
 import ContentCard from '../../content/ContentCard';
 import ExternalSearchLinks from './ExternalSearchLinks';
@@ -7,8 +8,12 @@ import { useExploreSearch } from './useExploreSearch';
 export default function ExplorePage() {
   const { t } = useLanguage();
 
-  const [inputValue, setInputValue] = useState(''); // what is typed right now
-  const [query, setQuery] = useState('');           // what was actually submitted
+  // /explore?q=origami opens the page with "origami" already searched.
+  const [searchParams] = useSearchParams();
+  const initialQuery = searchParams.get('q') ?? '';
+
+  const [inputValue, setInputValue] = useState(initialQuery); // what is typed right now
+  const [query, setQuery] = useState(initialQuery);           // what was actually submitted
 
   const { status, items } = useExploreSearch(query);
 

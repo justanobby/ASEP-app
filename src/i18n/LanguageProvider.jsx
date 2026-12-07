@@ -25,9 +25,14 @@ export function LanguageProvider({ children }) {
     document.documentElement.lang = language;
   }, [language]);
 
-  // t("nav.feed") -> UI text from the dictionaries
+  // t("nav.feed")                          -> UI text from the dictionaries
+  // t("finder.showing", { shown: 3 })      -> fills {shown} placeholders in the text
   const t = useCallback(
-    (key) => lookup(dictionaries[language], key) ?? lookup(en, key) ?? key,
+    (key, params) => {
+      const text = lookup(dictionaries[language], key) ?? lookup(en, key) ?? key;
+      if (!params) return text;
+      return text.replace(/\{(\w+)\}/g, (_, name) => params[name] ?? `{${name}}`);
+    },
     [language]
   );
 
