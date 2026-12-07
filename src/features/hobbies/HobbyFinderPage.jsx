@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../../i18n/useLanguage';
 import { ALL_HOBBIES, HOBBY_CATEGORIES, getRandomHobby } from './uncommonHobbies';
+import { communityUrlForCategory } from '../community/communityData';
 
 // Link to the Explore page with the search box pre-filled.
 const exploreUrl = (name) => `/explore?q=${encodeURIComponent(name)}`;
@@ -94,7 +95,7 @@ function SurpriseMode() {
             <Link to={exploreUrl(result.name)} className="btn btn--primary">
               {t('finder.learnMore')} →
             </Link>
-            <Link to="/community" className="btn btn--ghost">
+            <Link to={communityUrlForCategory(result.category)} className="btn btn--ghost">
               {t('finder.findPeople')}
             </Link>
           </div>
