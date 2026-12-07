@@ -1,6 +1,6 @@
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { useLanguage } from '../../i18n/useLanguage';
-import ContentCard from '../../components/content/ContentCard';
+import ContentCard from '../../content/ContentCard';
 import { adaptCuratedYoutube } from '../../content/adapters/youtubeCuratedAdapter';
 import { useExploreSearch } from '../explore/useExploreSearch';
 import { getHobbyById } from './hobbyData';

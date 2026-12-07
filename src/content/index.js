@@ -1,8 +1,13 @@
 import { mockItems } from './mockData';
+import { youtubeVideos } from './youtubeVideos';
 import { adaptMockItem } from './adapters/mockAdapter';
+import { adaptCuratedYoutube } from './adapters/youtubeCuratedAdapter';
 
-// The rest of the app calls this and never knows where content came from.
-// Later: also fetch from YouTube, adapt it, and merge the lists here.
+// Merge every source into one list of ContentItems.
+// The rest of the app never knows where an item came from.
 export function getAllContent() {
-  return mockItems.map(adaptMockItem);
+  return [
+    ...youtubeVideos.map(adaptCuratedYoutube),
+    ...mockItems.map(adaptMockItem),
+  ];
 }
