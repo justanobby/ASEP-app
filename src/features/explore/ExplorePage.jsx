@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useLanguage } from '../../i18n/useLanguage';
-import ContentCard from '../../components/content/ContentCard';
+import ContentCard from '../../content/ContentCard';
 import ExternalSearchLinks from './ExternalSearchLinks';
 import { useExploreSearch } from './useExploreSearch';
 

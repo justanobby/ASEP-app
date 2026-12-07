@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { useLanguage } from '../../i18n/useLanguage';
-import { formatDuration } from '../../utils/formatDuration';
+import { useLanguage } from '../i18n/useLanguage';
+import { formatDuration } from '../utils/formatDuration';
 
 // Receives one ContentItem through props and displays it.
 export default function ContentCard({ item }) {
