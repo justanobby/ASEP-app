@@ -4,9 +4,13 @@ import { useAuth } from './useAuth';
 
 export const MAX_POST_LENGTH = 280;
 
-// profiles(nickname) and likes(user_id) pull in related rows in the same request.
+// `profiles!posts_author_id_fkey` names the exact link to follow (the post's author).
+// Without it, Supabase sees several routes to profiles (author, likers, reporters) and refuses.
 const POSTS_SELECT =
-  'id, club_id, school_id, author_id, text, created_at, profiles(nickname), likes(user_id)';
+  'id, club_id, school_id, author_id, text, created_at, profiles!posts_author_id_fkey(nickname), likes(user_id)';
+
+const MEMBERSHIPS_SELECT =
+  'club_id, user_id, profiles!memberships_user_id_fkey(nickname, school_id)';
 
 export function useCommunityData() {
   const { userId, profile } = useAuth();
@@ -17,7 +21,7 @@ export function useCommunityData() {
   const reload = useCallback(async () => {
     const [postsRes, memRes, repRes] = await Promise.all([
       supabase.from('posts').select(POSTS_SELECT).order('created_at', { ascending: false }).limit(200),
-      supabase.from('memberships').select('club_id, user_id, profiles(nickname, school_id)'),
+      supabase.from('memberships').select(MEMBERSHIPS_SELECT),
       supabase.from('reports').select('post_id'), // the rules only return YOUR reports
     ]);
     const failed = postsRes.error || memRes.error || repRes.error;
