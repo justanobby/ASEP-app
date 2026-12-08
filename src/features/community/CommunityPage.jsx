@@ -1,34 +1,45 @@
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useLanguage } from '../../i18n/useLanguage';
-import { GROUPS, CLUBS, getGroup, totalSeedMembers } from './communityData';
-import { useCommunityState } from './useCommunityState';
-import { getPosts } from './communityPosts';
-import ProfileSetup from './ProfileSetup';
+import { GROUPS, CLUBS, getGroup, getClub } from './communityData';
+import { useCommunityData } from './useCommunityData';
+import { getPosts, getMembers } from './communityPosts';
+import ProfileBar from './ProfileBar';
 import PostCard from './PostCard';
 import ScopeToggle from './ScopeToggle';
 
 export default function CommunityPage() {
   const { t, localize } = useLanguage();
-  const community = useCommunityState();
+  const community = useCommunityData();
   const [params, setParams] = useSearchParams();
-  const [scopeChoice, setScopeChoice] = useState(community.schoolId ? 'mine' : 'all');
+  const [scope, setScope] = useState('mine');
+
+  // All hooks are above; early returns below are safe.
+  if (community.status === 'loading') return <p className="cm-muted">{t('community.loading')}</p>;
+  if (community.status === 'error') {
+    return (
+      <div className="cm-page">
+        <p className="notice">{t('community.loadError')}</p>
+        <button className="btn" onClick={community.retry}>{t('community.retry')}</button>
+      </div>
+    );
+  }
 
   // ?group=crafts in the URL picks a group (the hobby finder links here).
   const groupId = getGroup(params.get('group')) ? params.get('group') : '';
-  const scope = community.schoolId ? scopeChoice : 'all';
-
   const setGroup = (id) => setParams(id ? { group: id } : {});
+
   const posts = getPosts(community, { groupId: groupId || null, scope });
-  const visibleClubs = CLUBS.filter((c) => !groupId || c.groupId === groupId);
+  const visibleClubs = CLUBS.filter((c) => !groupId || getClub(c.id).groupId === groupId);
 
   return (
     <div className="cm-page">
       <h1 className="page-title">{t('community.title')}</h1>
       <p className="page-description">{t('community.intro')}</p>
 
-      <ProfileSetup community={community} />
+      <ProfileBar />
       <p className="cm-muted">{t('community.demoNote')}</p>
+      {community.actionError && <p className="notice">{t('community.actionError')}</p>}
 
       <div className="cm-pills">
         <button
@@ -53,7 +64,7 @@ export default function CommunityPage() {
       <div className="cm-layout">
         <main className="cm-main">
           <h2 className="cm-section-title">{t('community.latest')}</h2>
-          <ScopeToggle scope={scope} onChange={setScopeChoice} hasSchool={Boolean(community.schoolId)} />
+          <ScopeToggle scope={scope} onChange={setScope} hasSchool={Boolean(community.schoolId)} />
           <p className="cm-muted">{t('community.sortNote')}</p>
 
           {posts.length === 0 && <p className="cm-muted">{t('community.noPosts')}</p>}
@@ -67,7 +78,7 @@ export default function CommunityPage() {
             <h2 className="cm-section-title">{t('community.clubs')}</h2>
             <div className="cm-club-list">
               {visibleClubs.map((club) => {
-                const members = totalSeedMembers(club.id) + (community.joined.includes(club.id) ? 1 : 0);
+                const count = getMembers(community, club.id).length;
                 return (
                   <Link
                     key={club.id}
@@ -79,7 +90,7 @@ export default function CommunityPage() {
                     <span>
                       <span className="cm-club-name">{localize(club.name)}</span>
                       {community.joined.includes(club.id) && ' ✓'}
-                      <span className="cm-muted cm-block">{t('community.members', { n: members })}</span>
+                      <span className="cm-muted cm-block">{t('community.members', { n: count })}</span>
                     </span>
                   </Link>
                 );

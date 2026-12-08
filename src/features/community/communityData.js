@@ -1,6 +1,6 @@
 const b = (en, zh) => ({ en, 'zh-TW': zh });
 
-// Fictional schools only.
+// Fictional schools only. The ids must match the `schools` table in Supabase.
 export const SCHOOLS = [
   { id: 'riverside', name: b('Riverside Middle School', '河畔國中') },
   { id: 'maple', name: b('Maple Grove Middle School', '楓林國中') },
@@ -16,7 +16,7 @@ export const GROUPS = [
   { id: 'tech', emoji: '💻', hue: 200, name: b('Tech & making', '科技與創作') },
 ];
 
-// hobbyId links a club to a hobby kit (used later by the finder).
+// hobbyId links a club to a hobby kit.
 export const CLUBS = [
   { id: 'origami', groupId: 'crafts', emoji: '🦢', hobbyId: 'origami',
     name: b('Origami Club', '摺紙社'),
@@ -47,34 +47,7 @@ export const CLUBS = [
     description: b('Build games and websites together.', '一起做遊戲和網頁。') },
 ];
 
-// daysAgo is relative to today, so the demo never looks stale.
-export const SEED_POSTS = [
-  { id: 's1', clubId: 'origami', schoolId: 'riverside', author: 'Calm Heron', daysAgo: 1,
-    text: b('Finally folded my first crane! Took me 12 tries 😅', '終於摺出我的第一隻紙鶴了！試了 12 次 😅') },
-  { id: 's2', clubId: 'origami', schoolId: 'maple', author: 'Mellow Seal', daysAgo: 3,
-    text: b('Does anyone know a good way to get sharp creases?', '有人知道怎麼讓摺痕更俐落嗎？') },
-  { id: 's3', clubId: 'tabletennis', schoolId: 'riverside', author: 'Swift Fox', daysAgo: 0,
-    text: b('Looking for a doubles partner for Friday practice.', '週五練習想找雙打搭檔。') },
-  { id: 's4', clubId: 'tabletennis', schoolId: 'maple', author: 'Lucky Newt', daysAgo: 2,
-    text: b('Tip: watch the ball, not the paddle. It helped me a lot.', '小技巧：看球，不要看球拍，對我幫助很大。') },
-  { id: 's5', clubId: 'hiphop', schoolId: 'lakeview', author: 'Bright Finch', daysAgo: 1,
-    text: b('We learned the first 8 counts today. Slow but fun!', '今天學會了前八拍，雖然慢但很好玩！') },
-  { id: 's6', clubId: 'chess', schoolId: 'riverside', author: 'Silver Crane', daysAgo: 0,
-    text: b('Puzzle of the day: can you find mate in 2?', '今日謎題：你能找到兩步將死嗎？') },
-  { id: 's7', clubId: 'coding', schoolId: 'riverside', author: 'Quick Gecko', daysAgo: 2,
-    text: b('My first game: a number-guessing game in Scratch.', '我的第一個遊戲：用 Scratch 做的猜數字遊戲。') },
-  { id: 's8', clubId: 'coding', schoolId: 'lakeview', author: 'Misty Owl', daysAgo: 4,
-    text: b('Does anyone want to team up on a small web page project?', '有人想一起做一個小網頁專案嗎？') },
-  { id: 's9', clubId: 'drawing', schoolId: 'maple', author: 'Gentle Moth', daysAgo: 5,
-    text: b('Tried watercolour for the first time. The sky turned out muddy but I like it.', '第一次嘗試水彩，天空畫得有點髒，但我很喜歡。') },
-  { id: 's10', clubId: 'football', schoolId: 'lakeview', author: 'Bold Badger', daysAgo: 1,
-    text: b('Short passing drills today. Everyone improved!', '今天練短傳，大家都進步了！') },
-  { id: 's11', clubId: 'band', schoolId: 'riverside', author: 'Sunny Koala', daysAgo: 3,
-    text: b('We need a drummer! Beginners welcome.', '我們需要鼓手！歡迎新手。') },
-  { id: 's12', clubId: 'drama', schoolId: 'maple', author: 'Happy Quokka', daysAgo: 2,
-    text: b('Who wants to help paint the backdrop for the play?', '誰想來幫忙畫舞台背景？') },
-];
-
+// Events are still fictional demo content (not in the database).
 // More than one school in schoolIds = inter-school event.
 export const SEED_EVENTS = [
   { id: 'e1', clubId: 'tabletennis', schoolIds: ['riverside', 'maple'], inDays: 6,
@@ -112,29 +85,11 @@ export const SEED_EVENTS = [
     place: b('Riverside music room', '河畔國中音樂教室') },
 ];
 
-// Fictional nicknames. Members are generated from a hash so they stay the same between visits.
-const NICKNAMES = [
-  'Blue Otter', 'Swift Fox', 'Calm Heron', 'Sunny Koala', 'Quick Gecko',
-  'Brave Lynx', 'Mellow Seal', 'Bright Finch', 'Gentle Moth', 'Lucky Newt',
-  'Silver Crane', 'Happy Quokka', 'Misty Owl', 'Bold Badger',
-];
-
-function hash(text) {
-  let h = 0;
-  for (const ch of text) h = (h * 31 + ch.charCodeAt(0)) % 100000;
-  return h;
-}
-
-export function getSeedMembers(clubId, schoolId) {
-  const h = hash(clubId + schoolId);
-  const count = 3 + (h % 5); // 3 to 7 members
-  return Array.from({ length: count }, (_, i) => NICKNAMES[(h + i * 3) % NICKNAMES.length]);
-}
-
 export const getClub = (id) => CLUBS.find((c) => c.id === id);
 export const getGroup = (id) => GROUPS.find((g) => g.id === id);
 export const getSchool = (id) => SCHOOLS.find((s) => s.id === id);
-export const clubsInGroup = (groupId) => CLUBS.filter((c) => c.groupId === groupId);
+export const getClubByHobby = (hobbyId) => CLUBS.find((c) => c.hobbyId === hobbyId);
+
 // Finder categories -> community groups. null = no matching group yet,
 // so the finder links to the general Community page instead.
 const CATEGORY_TO_GROUP = {
@@ -154,11 +109,3 @@ export function communityUrlForCategory(category) {
   const groupId = CATEGORY_TO_GROUP[category];
   return groupId ? `/community?group=${groupId}` : '/community';
 }
-
-// Fictional like counts for seed posts (stable, based on the post id).
-export const getBaseLikes = (postId) => hash(postId) % 12;
-
-export const totalSeedMembers = (clubId) =>
-  SCHOOLS.reduce((sum, s) => sum + getSeedMembers(clubId, s.id).length, 0);
-
-export const getClubByHobby = (hobbyId) => CLUBS.find((c) => c.hobbyId === hobbyId);

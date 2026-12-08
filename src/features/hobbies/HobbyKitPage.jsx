@@ -3,6 +3,7 @@ import { useLanguage } from '../../i18n/useLanguage';
 import ContentCard from '../../content/ContentCard';
 import { adaptCuratedYoutube } from '../../content/adapters/youtubeCuratedAdapter';
 import { useExploreSearch } from '../explore/useExploreSearch';
+import { getClubByHobby } from '../community/communityData';
 import { getHobbyById } from './hobbyData';
 
 // Outer component: only checks the URL. It calls no data hooks, so the
@@ -44,6 +45,9 @@ function HobbyKit({ hobby }) {
   const youtubeSearchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(
     localize(hobby.youtubeSearch)
   )}`;
+
+  // Connect: the club that belongs to this hobby (may be undefined).
+  const club = getClubByHobby(hobby.id);
 
   const { hue } = hobby;
   const bannerStyle = {
@@ -114,9 +118,15 @@ function HobbyKit({ hobby }) {
 
       {/* 4. CONNECT */}
       <KitSection number="4" title={t('hobbies.connect')} hint={t('hobbies.connectHint')}>
-        <Link to="/community" className="external-links__btn">
-          {t('hobbies.openCommunity')} →
-        </Link>
+        {club ? (
+          <Link to={`/community/${club.id}`} className="external-links__btn">
+            {club.emoji} {t('hobbies.openClub', { club: localize(club.name) })} →
+          </Link>
+        ) : (
+          <Link to="/community" className="external-links__btn">
+            {t('hobbies.openCommunity')} →
+          </Link>
+        )}
       </KitSection>
     </>
   );

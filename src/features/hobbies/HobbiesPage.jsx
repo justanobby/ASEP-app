@@ -10,11 +10,21 @@ export default function HobbiesPage() {
     <>
       <h1 className="page-title">{t('sections.hobbies.title')}</h1>
       <p className="page-description">{t('sections.hobbies.description')}</p>
+
       <Link to="/hobbies/finder" className="finder-banner">
         <span className="finder-banner__emoji" aria-hidden="true">🎲</span>
         <span className="finder-banner__body">
           <strong>{t('finder.cardTitle')}</strong>
           <span>{t('finder.cardText', { count: ALL_HOBBIES.length })}</span>
+        </span>
+        <span aria-hidden="true">→</span>
+      </Link>
+
+      <Link to="/hobbies/explore" className="finder-banner">
+        <span className="finder-banner__emoji" aria-hidden="true">🔎</span>
+        <span className="finder-banner__body">
+          <strong>{t('hobbies.researchTitle')}</strong>
+          <span>{t('hobbies.researchText')}</span>
         </span>
         <span aria-hidden="true">→</span>
       </Link>

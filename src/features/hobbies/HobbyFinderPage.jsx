@@ -5,7 +5,7 @@ import { ALL_HOBBIES, HOBBY_CATEGORIES, getRandomHobby } from './uncommonHobbies
 import { communityUrlForCategory } from '../community/communityData';
 
 // Link to the Explore page with the search box pre-filled.
-const exploreUrl = (name) => `/explore?q=${encodeURIComponent(name)}`;
+const exploreUrl = (name) => `/hobbies/explore?q=${encodeURIComponent(name)}`;
 
 export default function HobbyFinderPage() {
   const { t } = useLanguage();

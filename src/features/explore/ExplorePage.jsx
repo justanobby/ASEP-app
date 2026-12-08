@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useLanguage } from '../../i18n/useLanguage';
 import ContentCard from '../../content/ContentCard';
 import ExternalSearchLinks from './ExternalSearchLinks';
@@ -8,7 +8,7 @@ import { useExploreSearch } from './useExploreSearch';
 export default function ExplorePage() {
   const { t } = useLanguage();
 
-  // /explore?q=origami opens the page with "origami" already searched.
+  // /hobbies/explore?q=origami opens the page with "origami" already searched.
   const [searchParams] = useSearchParams();
   const initialQuery = searchParams.get('q') ?? '';
 
@@ -18,12 +18,13 @@ export default function ExplorePage() {
   const { status, items } = useExploreSearch(query);
 
   function handleSubmit(event) {
-    event.preventDefault();             // stop the browser from reloading the page
+    event.preventDefault(); // stop the browser from reloading the page
     setQuery(inputValue.trim());
   }
 
   return (
     <>
+      <Link to="/hobbies" className="back-link">{t('explore.back')}</Link>
       <h1 className="page-title">{t('sections.explore.title')}</h1>
       <p className="page-description">{t('sections.explore.description')}</p>
 
@@ -41,18 +42,11 @@ export default function ExplorePage() {
         </button>
       </form>
 
-      {status === 'idle' && (
-        <div className="status-box">{t('explore.hint')}</div>
-      )}
-
-      {status === 'loading' && (
-        <div className="status-box">{t('explore.loading')}</div>
-      )}
-
+      {status === 'idle' && <div className="status-box">{t('explore.hint')}</div>}
+      {status === 'loading' && <div className="status-box">{t('explore.loading')}</div>}
       {status === 'error' && (
         <div className="status-box status-box--error">{t('explore.error')}</div>
       )}
-
       {status === 'success' && items.length === 0 && (
         <div className="status-box">{t('explore.noResults')}</div>
       )}

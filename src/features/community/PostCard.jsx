@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../../i18n/useLanguage';
-import { getClub, getSchool, getBaseLikes } from './communityData';
+import { getClub, getSchool } from './communityData';
 import { pastLabel } from './relativeDays';
 
 export default function PostCard({ post, community, showClub = false }) {
   const { t, localize } = useLanguage();
-  const { reported, liked, toggleLike, reportPost, deletePost } = community;
+  const { reported, toggleLike, reportPost, deletePost } = community;
 
   if (reported.includes(post.id)) {
     return <div className="cm-card cm-muted">{t('community.reported')}</div>;
@@ -13,8 +13,6 @@ export default function PostCard({ post, community, showClub = false }) {
 
   const club = getClub(post.clubId);
   const school = getSchool(post.schoolId);
-  const isLiked = liked.includes(post.id);
-  const count = (post.isMine ? 0 : getBaseLikes(post.id)) + (isLiked ? 1 : 0);
 
   const handleDelete = () => {
     if (window.confirm(t('community.deleteConfirm'))) deletePost(post.id);
@@ -25,14 +23,14 @@ export default function PostCard({ post, community, showClub = false }) {
       <div className="cm-vote">
         <button
           type="button"
-          className={isLiked ? 'cm-like active' : 'cm-like'}
-          aria-pressed={isLiked}
+          className={post.likedByMe ? 'cm-like active' : 'cm-like'}
+          aria-pressed={post.likedByMe}
           aria-label={t('community.like')}
           onClick={() => toggleLike(post.id)}
         >
           ▲
         </button>
-        <span>{count}</span>
+        <span>{post.likeCount}</span>
       </div>
 
       <div className="cm-post-body">

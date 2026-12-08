@@ -1,26 +1,26 @@
 import { useState } from 'react';
 import { useLanguage } from '../../i18n/useLanguage';
-import { MAX_POST_LENGTH } from './useCommunityState';
+import { MAX_POST_LENGTH } from './useCommunityData';
 import { getPosts } from './communityPosts';
 import PostCard from './PostCard';
 
 export default function PostsTab({ club, scope, community }) {
   const { t } = useLanguage();
   const [draft, setDraft] = useState('');
-  const { nickname, joined, addPost } = community;
-  const isJoined = joined.includes(club.id);
+  const isJoined = community.joined.includes(club.id);
 
   const posts = getPosts(community, { clubId: club.id, scope });
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    addPost(club.id, draft);
+    const text = draft;
     setDraft('');
+    await community.addPost(club.id, text);
   };
 
   return (
     <div>
-      {isJoined && nickname ? (
+      {isJoined ? (
         <form className="cm-card" onSubmit={handleSubmit}>
           <textarea
             value={draft}
