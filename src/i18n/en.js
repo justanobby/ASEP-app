@@ -5,6 +5,7 @@ const en = {
   },
   nav: {
     hobbies: 'Hobbies',
+    checkin: 'Check-in',
     community: 'Community',
     buddy: 'Buddy',
     settings: 'Settings',
@@ -21,6 +22,10 @@ const en = {
     community: {
       title: 'Community',
       description: 'Talk with students who share your interests.',
+    },
+    checkin: {
+      title: '8–9–10 check-in',
+      description: 'A quick, private look at your day: sleep 8 hours, talk for 9 minutes, read for 10.',
     },
     buddy: {
       title: 'Buddy',

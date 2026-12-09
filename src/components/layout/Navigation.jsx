@@ -5,6 +5,7 @@ import LanguageSwitcher from '../LanguageSwitcher';
 // To add a page to the menu, add one line here (plus a route in App.jsx).
 const NAV_ITEMS = [
   { to: '/hobbies', key: 'hobbies', icon: '🎨' },
+  { to: '/checkin', key: 'checkin', icon: '✅' },
   { to: '/community', key: 'community', icon: '💬' },
   { to: '/buddy', key: 'buddy', icon: '🐾' },
   { to: '/settings', key: 'settings', icon: '⚙️' },

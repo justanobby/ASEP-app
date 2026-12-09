@@ -5,6 +5,7 @@ const zhTW = {
   },
   nav: {
     hobbies: '興趣',
+    checkin: '每日檢視',
     community: '社群',
     buddy: 'Buddy',
     settings: '設定',
@@ -21,6 +22,10 @@ const zhTW = {
     community: {
       title: '社群',
       description: '與有相同興趣的同學交流。',
+    },
+    checkin: {
+      title: '8–9–10 每日檢視',
+      description: '快速、私密地看看今天：睡 8 小時、聊 9 分鐘、讀 10 分鐘。',
     },
     buddy: {
       title: 'Buddy',
