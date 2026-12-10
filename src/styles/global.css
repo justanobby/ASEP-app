@@ -851,6 +851,25 @@ body {
 .cm-rules { margin: 0; padding-left: 20px; }
 .cm-rules li { margin: 6px 0; }
 
+/* school colouring: official clubs use their school's hue, open clubs stay grey */
+.cm-club-row {
+  border: 1px solid hsl(var(--hue) 70% 50% / 0.25);
+  background: hsl(var(--hue) 70% 50% / 0.06);
+}
+.cm-club-row--open {
+  border-style: dashed;
+  background: none;
+}
+.cm-club-row__body { display: flex; flex-direction: column; min-width: 0; }
+.cm-club-row__tags { display: flex; flex-wrap: wrap; gap: 4px; margin: 2px 0; }
+.cm-club-head__tags { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.cm-tag-school {
+  background: hsl(var(--hue) 70% 92%);
+  color: hsl(var(--hue) 60% 32%);
+  font-weight: 600;
+  border: 1px solid hsl(var(--hue) 70% 50% / 0.35);
+}
+
 /* tags, chips, tabs (unchanged from before) */
 .cm-tag {
   display: inline-block; font-size: 0.75rem; padding: 2px 8px;

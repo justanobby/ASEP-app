@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabaseClient';
 import { AuthContext } from './authContext';
+import { isDemoMode, readDemoUser, writeDemoUser } from './demoMode';
 
 // Supabase wants an email. We build a private fake one from the username,
 // so students never have to give a real email. Nothing is ever sent to it.
@@ -32,16 +33,24 @@ export default function AuthProvider({ children }) {
   const [loaded, setLoaded] = useState(null);        // { userId, profile }
   const [acting, setActing] = useState(false);       // true while a login/signup request runs
 
+  // Demo mode has no real accounts: the "session" is a nickname + school kept
+  // in localStorage. Everyone else goes through Supabase exactly as before.
+  const [demoUser, setDemoUser] = useState(() => (isDemoMode ? readDemoUser() : null));
+  const demoProfile = demoUser
+    ? { id: 'demo-you', nickname: demoUser.nickname, school_id: demoUser.schoolId }
+    : null;
+
   // Supabase tells us whenever the user signs in or out (and once at startup).
   // Only store the session here; never call the database inside this callback.
   useEffect(() => {
+    if (isDemoMode) return undefined;
     const { data } = supabase.auth.onAuthStateChange((_event, newSession) => {
       setSession(newSession);
     });
     return () => data.subscription.unsubscribe();
   }, []);
 
-  const userId = session ? session.user.id : null;
+  const userId = isDemoMode ? demoProfile?.id ?? null : session ? session.user.id : null;
 
   // When we know who is signed in, load their profile.
   useEffect(() => {
@@ -54,8 +63,14 @@ export default function AuthProvider({ children }) {
   }, [userId]);
 
   // undefined = not loaded yet, null = signed in but no profile, object = ready
-  const profile = userId !== null && loaded?.userId === userId ? loaded.profile : undefined;
-  const loading = !acting && (session === undefined || (userId !== null && profile === undefined));
+  const profile = isDemoMode
+    ? demoProfile
+    : userId !== null && loaded?.userId === userId
+      ? loaded.profile
+      : undefined;
+  const loading = isDemoMode
+    ? false
+    : !acting && (session === undefined || (userId !== null && profile === undefined));
 
   // Wrap an action so `acting` is true while it runs.
   const act = async (fn) => {
@@ -96,13 +111,27 @@ export default function AuthProvider({ children }) {
   const finishProfile = (args) => act(() => createProfile(args));
 
   const signOut = async () => {
+    if (isDemoMode) {
+      writeDemoUser(null);
+      setDemoUser(null);
+      return;
+    }
     await supabase.auth.signOut();
     setLoaded(null);
+  };
+
+  // Demo mode only: pick a nickname + school and you are "signed in".
+  const demoSignIn = ({ nickname, schoolId }) => {
+    const user = { nickname, schoolId };
+    writeDemoUser(user);
+    setDemoUser(user);
   };
 
   const value = {
     session, profile, userId, loading, acting,
     signIn, signUp, finishProfile, signOut,
+    demoSignIn,
+    isDemo: isDemoMode,
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

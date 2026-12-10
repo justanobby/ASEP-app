@@ -1,17 +1,21 @@
 import { useState } from 'react';
 import './buddy.css';
 import { useLanguage } from '../../i18n/useLanguage';
-import { isSupabaseConfigured } from '../../lib/supabaseClient';
 import AuthForm from '../community/AuthForm';
 import BuddySetup from './BuddySetup';
 import { GOALS, INTERESTS, LEVELS, STYLES, TIMES, UI } from './buddyData';
 import { useBuddy } from './useBuddy';
+import BotChat from './BotChat';
+import { UI as DEMO_UI } from '../community/demoUI';
 
 export default function BuddyPage() {
   const { t, localize } = useLanguage();
   const { userId, profile, loading, failed, mine, matches, filters, setFilters, save, leave } =
     useBuddy();
+  // In demo mode the "students" are bots, and the page says so up front.
+  const isDemoBotMode = matches.some((m) => m.is_bot);
   const [editing, setEditing] = useState(false);
+  const [chatBot, setChatBot] = useState('');
 
   // ["music","tech"] -> "🎵 Music, 💻 Tech & coding"
   const names = (ids, list) =>
@@ -27,15 +31,6 @@ export default function BuddyPage() {
       <p className="page-description">{localize(UI.intro)}</p>
     </>
   );
-
-  if (!isSupabaseConfigured) {
-    return (
-      <>
-        {header}
-        <p className="notice">{t('community.notConfigured')}</p>
-      </>
-    );
-  }
 
   if (loading) {
     return (
@@ -119,6 +114,16 @@ export default function BuddyPage() {
 
       <h2 className="bd-h">{localize(UI.matches)}</h2>
 
+      {chatBot && <BotChat key={chatBot} botId={chatBot} onClose={() => setChatBot('')} />}
+
+      {isDemoBotMode && (
+        <div className="bd-bot-banner">
+          <strong>🤖 {localize(DEMO_UI.botTitle)}</strong>
+          <p>{localize(DEMO_UI.botIntro)}</p>
+          <p className="bd-note">{localize(DEMO_UI.botPrivacy)}</p>
+        </div>
+      )}
+
       <fieldset className="bd-filters">
         <legend>{localize(UI.filtersTitle)}</legend>
         <label className={hasTimes ? '' : 'bd-off'}>
@@ -146,8 +151,11 @@ export default function BuddyPage() {
 
       <ul className="bd-list">
         {matches.map((m) => (
-          <li key={m.buddy_id} className="bd-card">
-            <strong>{m.nickname}</strong>
+          <li key={m.buddy_id} className={m.is_bot ? 'bd-card bd-card--bot' : 'bd-card'}>
+            <div className="bd-match-head">
+              <strong>{m.nickname}</strong>
+              {m.is_bot && <span className="bd-bot-tag">🤖 {localize(DEMO_UI.botTag)}</span>}
+            </div>
             <p>
               {localize(UI.bothLike)}: {names(m.shared_interests, INTERESTS)}
             </p>
@@ -170,6 +178,15 @@ export default function BuddyPage() {
               <p>
                 {localize(UI.bothStyle)}: {names([m.same_style], STYLES)}
               </p>
+            )}
+            {m.is_bot && (
+              <button
+                type="button"
+                className="bd-btn bd-btn--ghost"
+                onClick={() => setChatBot(m.buddy_id)}
+              >
+                💬 {localize(DEMO_UI.openChat)}
+              </button>
             )}
           </li>
         ))}

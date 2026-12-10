@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabaseClient';
 import { useAuth } from './useAuth';
+import { isDemoMode } from './demoMode';
+import { useMockCommunity } from './useMockCommunity';
 
 export const MAX_POST_LENGTH = 280;
 
@@ -12,7 +14,8 @@ const POSTS_SELECT =
 const MEMBERSHIPS_SELECT =
   'club_id, user_id, profiles!memberships_user_id_fkey(nickname, school_id)';
 
-export function useCommunityData() {
+// The demo version calls no database, so it must never be skipped by a hook.
+function useLiveCommunityData() {
   const { userId, profile } = useAuth();
   const [raw, setRaw] = useState({ posts: [], memberships: [], reportedIds: [] });
   const [status, setStatus] = useState('loading'); // 'loading' | 'ready' | 'error'
@@ -125,3 +128,7 @@ export function useCommunityData() {
     toggleJoin, addPost, deletePost, reportPost, toggleLike,
   };
 }
+
+// Pick the real database or the demo data once, at module load.
+// (A plain name swap instead of an `if` inside the hook keeps hook order legal.)
+export const useCommunityData = isDemoMode ? useMockCommunity : useLiveCommunityData;

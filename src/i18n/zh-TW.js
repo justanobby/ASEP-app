@@ -184,6 +184,8 @@ const zhTW = {
     delete: '刪除',
     deleteConfirm: '要刪除這則貼文嗎？',
     about: '關於這個社團',
+    officialTag: '官方 · {school}',
+    openTag: '跨校',
     members: '{n} 位成員',
     rulesTitle: '社團規則',
     rule1: '友善待人，不霸凌、不嘲笑他人。',

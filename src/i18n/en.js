@@ -184,6 +184,8 @@ const en = {
     delete: 'Delete',
     deleteConfirm: 'Delete this post?',
     about: 'About this club',
+    officialTag: 'Official · {school}',
+    openTag: 'All schools',
     members: '{n} members',
     rulesTitle: 'Club rules',
     rule1: 'Be kind. No bullying or put-downs.',

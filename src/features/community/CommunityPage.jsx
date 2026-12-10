@@ -1,12 +1,14 @@
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useLanguage } from '../../i18n/useLanguage';
-import { GROUPS, CLUBS, getGroup, getClub } from './communityData';
+import { GROUPS, CLUBS, getGroup, getClub, getClubSchool, clubHue } from './communityData';
 import { useCommunityData } from './useCommunityData';
 import { getPosts, getMembers } from './communityPosts';
 import ProfileBar from './ProfileBar';
 import PostCard from './PostCard';
 import ScopeToggle from './ScopeToggle';
+import { isDemoMode } from './demoMode';
+import { UI as DEMO_UI } from './demoUI';
 
 export default function CommunityPage() {
   const { t, localize } = useLanguage();
@@ -38,7 +40,9 @@ export default function CommunityPage() {
       <p className="page-description">{t('community.intro')}</p>
 
       <ProfileBar />
-      <p className="cm-muted">{t('community.demoNote')}</p>
+      <p className="cm-muted">
+        {isDemoMode ? localize(DEMO_UI.communityNote) : t('community.demoNote')}
+      </p>
       {community.actionError && <p className="notice">{t('community.actionError')}</p>}
 
       <div className="cm-pills">
@@ -79,17 +83,25 @@ export default function CommunityPage() {
             <div className="cm-club-list">
               {visibleClubs.map((club) => {
                 const count = getMembers(community, club.id).length;
+                const school = getClubSchool(club);
                 return (
                   <Link
                     key={club.id}
                     to={`/community/${club.id}`}
-                    className="cm-club-row"
-                    style={{ '--hue': getGroup(club.groupId).hue }}
+                    className={school ? 'cm-club-row' : 'cm-club-row cm-club-row--open'}
+                    style={{ '--hue': clubHue(club) }}
                   >
                     <span className="cm-club-icon">{club.emoji}</span>
-                    <span>
+                    <span className="cm-club-row__body">
                       <span className="cm-club-name">{localize(club.name)}</span>
                       {community.joined.includes(club.id) && ' ✓'}
+                      <span className="cm-club-row__tags">
+                        <span className={school ? 'cm-tag cm-tag-school' : 'cm-tag'}>
+                          {school
+                            ? t('community.officialTag', { school: localize(school.short) })
+                            : t('community.openTag')}
+                        </span>
+                      </span>
                       <span className="cm-muted cm-block">{t('community.members', { n: count })}</span>
                     </span>
                   </Link>

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useLanguage } from '../../i18n/useLanguage';
-import { getClub, getGroup } from './communityData';
+import { getClub, getGroup, getClubSchool, clubHue } from './communityData';
 import { useCommunityData } from './useCommunityData';
 import { getMembers } from './communityPosts';
 import PostsTab from './PostsTab';
@@ -40,6 +40,7 @@ export default function ClubPage() {
   }
 
   const group = getGroup(club.groupId);
+  const school = getClubSchool(club);
   const isJoined = community.joined.includes(club.id);
   const memberCount = getMembers(community, club.id).length;
 
@@ -50,7 +51,7 @@ export default function ClubPage() {
   };
 
   return (
-    <div className="cm-page" style={{ '--hue': group.hue }}>
+    <div className="cm-page" style={{ '--hue': clubHue(club) }}>
       <Link to="/community" className="back-link">{t('community.back')}</Link>
 
       <div className="cm-banner" />
@@ -58,7 +59,14 @@ export default function ClubPage() {
         <div className="cm-avatar">{club.emoji}</div>
         <div className="cm-club-titles">
           <h1 className="page-title">{localize(club.name)}</h1>
-          <span className="cm-muted">{group.emoji} {localize(group.name)}</span>
+          <span className="cm-club-head__tags">
+            <span className={school ? 'cm-tag cm-tag-school' : 'cm-tag'}>
+              {school
+                ? t('community.officialTag', { school: localize(school.name) })
+                : t('community.openTag')}
+            </span>
+            <span className="cm-muted">{group.emoji} {localize(group.name)}</span>
+          </span>
         </div>
         <button className="btn" onClick={() => community.toggleJoin(club.id)}>
           {isJoined ? t('community.leave') : t('community.join')}

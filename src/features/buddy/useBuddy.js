@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { supabase, isSupabaseConfigured } from '../../lib/supabaseClient';
 import { useAuth } from '../community/useAuth';
+import { isDemoMode } from '../community/demoMode';
+import { useMockBuddy } from './useMockBuddy';
 
 const NO_FILTERS = { needTime: false, needLevel: false };
 
@@ -29,7 +31,7 @@ async function fetchAll(userId, filters) {
   return { userId, failed: false, mine, matches: matches || [] };
 }
 
-export function useBuddy() {
+function useLiveBuddy() {
   const { userId, profile, loading: authLoading } = useAuth();
   const [state, setState] = useState(null); // { userId, failed, mine, matches }
   const [filters, setFilters] = useState(NO_FILTERS);
@@ -99,3 +101,7 @@ export function useBuddy() {
     leave,
   };
 }
+
+// Demo mode swaps in bots and localStorage picks. Chosen at module load so
+// hooks are never called conditionally.
+export const useBuddy = isDemoMode ? useMockBuddy : useLiveBuddy;
