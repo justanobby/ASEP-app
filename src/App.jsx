@@ -9,6 +9,7 @@ import CommunityLayout from './features/community/CommunityLayout';
 import CommunityPage from './features/community/CommunityPage';
 import ClubPage from './features/community/ClubPage';
 import BuddyPage from './features/buddy/BuddyPage';
+import CheckinPage from './features/checkin/CheckinPage';
 import SettingsPage from './features/settings/SettingsPage';
 
 export default function App() {
@@ -31,6 +32,7 @@ export default function App() {
               <Route path=":clubId" element={<ClubPage />} />
             </Route>
 
+            <Route path="checkin" element={<CheckinPage />} />
             <Route path="buddy" element={<BuddyPage />} />
             <Route path="settings" element={<SettingsPage />} />
 
