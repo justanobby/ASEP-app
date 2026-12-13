@@ -9,6 +9,7 @@ import CommunityLayout from './features/community/CommunityLayout';
 import CommunityPage from './features/community/CommunityPage';
 import ClubPage from './features/community/ClubPage';
 import BuddyPage from './features/buddy/BuddyPage';
+import BuddyChatPage from './features/buddy/BuddyChatPage';
 import SettingsPage from './features/settings/SettingsPage';
 
 export default function App() {
@@ -32,6 +33,7 @@ export default function App() {
             </Route>
 
             <Route path="buddy" element={<BuddyPage />} />
+            <Route path="buddy/chat/:buddyId" element={<BuddyChatPage />} />
             <Route path="settings" element={<SettingsPage />} />
 
             <Route path="*" element={<Navigate to="/hobbies" replace />} />
