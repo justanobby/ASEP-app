@@ -7,6 +7,7 @@ const vi = {
     hobbies: 'Sở thích',
     community: 'Cộng đồng',
     buddy: 'Bạn đồng hành',
+    checkin: 'Điểm danh',
     settings: 'Cài đặt',
   },
   sections: {
@@ -25,6 +26,10 @@ const vi = {
     buddy: {
       title: 'Bạn đồng hành',
       description: 'Người bạn AI thân thiện của bạn.',
+    },
+    checkin: {
+      title: 'Điểm danh 8-9-10',
+      description: 'Kiểm tra nhanh mỗi ngày về giấc ngủ, trò chuyện và đọc sách. Chỉ dành cho bạn.',
     },
     settings: {
       title: 'Cài đặt',

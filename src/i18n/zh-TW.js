@@ -26,6 +26,10 @@ const zhTW = {
       title: 'Buddy',
       description: '你的友善 AI 夥伴。',
     },
+    checkin: {
+      title: '8-9-10 每日打卡',
+      description: '每天快速記錄睡眠、交談和閱讀的小習慣，只給自己看。',
+    },
     settings: {
       title: '設定',
       description: '語言與個人偏好。',
