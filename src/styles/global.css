@@ -888,6 +888,8 @@ body {
   border: none; border-bottom: 3px solid transparent; padding: 8px 12px;
 }
 .cm-tab.active { border-bottom-color: currentColor; font-weight: 700; }
+.cm-tabs--clubs { margin-top: 0; gap: 2px; }
+.cm-tabs--clubs .cm-tab { padding: 8px 10px; font-size: 0.9rem; }
 /* ---------- Community login ---------- */
 .cm-auth { max-width: 460px; margin: 0 auto; }
 .cm-underline { text-decoration: underline; opacity: 1; }

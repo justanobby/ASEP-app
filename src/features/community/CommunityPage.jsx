@@ -47,6 +47,7 @@ export default function CommunityPage() {
   const [params, setParams] = useSearchParams();
   const [scope, setScope] = useState('mine');
   const [announcement, setAnnouncement] = useState('');
+  const [clubTab, setClubTab] = useState('mine');
 
   if (community.status === 'loading') return <p className="cm-muted">{t('community.loading')}</p>;
   if (community.status === 'error') {
@@ -68,6 +69,7 @@ export default function CommunityPage() {
     ? groupClubs.filter((c) => getClubSchoolId(c) === community.schoolId)
     : [];
   const allClubsList = groupClubs;
+  const effectiveClubTab = community.schoolId ? clubTab : 'all';
 
   const handlePostAnnouncement = async (e) => {
     e.preventDefault();
@@ -138,10 +140,30 @@ export default function CommunityPage() {
         </main>
 
         <aside className="cm-side cm-side--clubs">
-          {community.schoolId && (
-            <section className="cm-card">
-              <h2 className="cm-section-title">{t('community.mySchoolClubs')}</h2>
-              {mySchoolClubs.length === 0 ? (
+          <section className="cm-card">
+            {community.schoolId ? (
+              <div className="cm-tabs cm-tabs--clubs">
+                <button
+                  type="button"
+                  className={effectiveClubTab === 'mine' ? 'cm-tab active' : 'cm-tab'}
+                  onClick={() => setClubTab('mine')}
+                >
+                  {t('community.mySchoolClubs')}
+                </button>
+                <button
+                  type="button"
+                  className={effectiveClubTab === 'all' ? 'cm-tab active' : 'cm-tab'}
+                  onClick={() => setClubTab('all')}
+                >
+                  {t('community.allClubsSection')}
+                </button>
+              </div>
+            ) : (
+              <h2 className="cm-section-title">{t('community.allClubsSection')}</h2>
+            )}
+
+            {effectiveClubTab === 'mine' ? (
+              mySchoolClubs.length === 0 ? (
                 <p className="cm-muted">{t('community.noClubsForSchool')}</p>
               ) : (
                 <div className="cm-club-list">
@@ -155,13 +177,8 @@ export default function CommunityPage() {
                     />
                   ))}
                 </div>
-              )}
-            </section>
-          )}
-
-          <section className="cm-card">
-            <h2 className="cm-section-title">{t('community.allClubsSection')}</h2>
-            {allClubsList.length === 0 ? (
+              )
+            ) : allClubsList.length === 0 ? (
               <p className="cm-muted">{t('community.noClubsForSchool')}</p>
             ) : (
               <div className="cm-club-list">
