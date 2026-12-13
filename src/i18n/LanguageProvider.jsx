@@ -3,8 +3,11 @@ import { LanguageContext } from './languageContext';
 import en from './en';
 import zhTW from './zh-TW';
 import vi from './vi';
+import ko from './ko';
+import id from './id';
+import th from './th';
 
-const dictionaries = { en, 'zh-TW': zhTW, vi };
+const dictionaries = { en, 'zh-TW': zhTW, vi, ko, id, th };
 const STORAGE_KEY = 'asep.language';
 
 // Follows a path like "nav.feed" through nested objects.

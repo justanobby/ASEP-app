@@ -1,4 +1,4 @@
-const b = (en, zh, vi = en) => ({ en, 'zh-TW': zh, vi });
+const b = (en, zh, vi = en, ko = en, id = en, th = en) => ({ en, 'zh-TW': zh, vi, ko, id, th });
 
 // The ids must match the `schools` table in Supabase.
 export const SCHOOLS = [
@@ -21,12 +21,12 @@ export const SCHOOLS = [
 ];
 
 export const GROUPS = [
-  { id: 'sports', emoji: '⚽', hue: 140, name: b('Sports & Fitness', '體育與運動') },
-  { id: 'performing', emoji: '💃', hue: 320, name: b('Dance & Performing Arts', '舞蹈與表演藝術') },
-  { id: 'music', emoji: '🎵', hue: 260, name: b('Music & Orchestra', '音樂與樂團') },
-  { id: 'academic', emoji: '🔬', hue: 200, name: b('STEM, Tech & Academic', '科技、學術與創新') },
-  { id: 'arts', emoji: '🎨', hue: 20, name: b('Arts, Media & Life Skills', '藝術、媒體與生活') },
-  { id: 'service', emoji: '🤝', hue: 45, name: b('Leadership & Service', '自治、志工與領導') },
+  { id: 'sports', emoji: '⚽', hue: 140, name: b('Sports & Fitness', '體育與運動', 'Thể thao & Thể chất', '스포츠 & 피트니스', 'Olahraga & Kebugaran', 'กีฬาและฟิตเนส') },
+  { id: 'performing', emoji: '💃', hue: 320, name: b('Dance & Performing Arts', '舞蹈與表演藝術', 'Khiêu vũ & Nghệ thuật biểu diễn', '댄스 & 공연 예술', 'Tari & Seni Pertunjukan', 'การเต้นและศิลปะการแสดง') },
+  { id: 'music', emoji: '🎵', hue: 260, name: b('Music & Orchestra', '音樂與樂團', 'Âm nhạc & Dàn nhạc', '음악 & 오케스트라', 'Musik & Orkestra', 'ดนตรีและวงออร์เคสตรา') },
+  { id: 'academic', emoji: '🔬', hue: 200, name: b('STEM, Tech & Academic', '科技、學術與創新', 'STEM, Công nghệ & Học thuật', 'STEM, 기술 & 학술', 'STEM, Teknologi & Akademik', 'STEM เทคโนโลยีและวิชาการ') },
+  { id: 'arts', emoji: '🎨', hue: 20, name: b('Arts, Media & Life Skills', '藝術、媒體與生活', 'Nghệ thuật, Truyền thông & Kỹ năng sống', '예술, 미디어 & 생활 기술', 'Seni, Media & Keterampilan Hidup', 'ศิลปะ สื่อ และทักษะชีวิต') },
+  { id: 'service', emoji: '🤝', hue: 45, name: b('Leadership & Service', '自治、志工與領導', 'Lãnh đạo & Phục vụ', '리더십 & 봉사', 'Kepemimpinan & Layanan', 'ภาวะผู้นำและการบริการ') },
 ];
 
 export const CLUBS = [

@@ -7,6 +7,7 @@ const zhTW = {
     hobbies: '興趣',
     community: '社群',
     buddy: 'Buddy',
+    checkin: '打卡',
     settings: '設定',
   },
   sections: {

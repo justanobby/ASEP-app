@@ -27,7 +27,7 @@ const en = {
       description: 'Your friendly AI companion.',
     },
     checkin: {
-      title: '8-9-10 Check-in',
+      title: 'Check in',
       description: 'A quick daily check on sleep, talk, and reading. Just for you.',
     },
     settings: {

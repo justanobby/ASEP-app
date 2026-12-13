@@ -28,7 +28,7 @@ const vi = {
       description: 'Người bạn AI thân thiện của bạn.',
     },
     checkin: {
-      title: 'Điểm danh 8-9-10',
+      title: 'Điểm danh',
       description: 'Kiểm tra nhanh mỗi ngày về giấc ngủ, trò chuyện và đọc sách. Chỉ dành cho bạn.',
     },
     settings: {
