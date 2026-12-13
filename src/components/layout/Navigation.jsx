@@ -35,7 +35,7 @@ export default function Navigation() {
       </ul>
 
       <div className="sidebar__footer">
-        <LanguageSwitcher />
+        <LanguageSwitcher compact />
       </div>
     </nav>
   );
