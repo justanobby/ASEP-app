@@ -859,6 +859,49 @@ body {
   white-space: normal;
 }
 
+.cm-school-filter {
+  margin: 8px 0 10px;
+  border: 1px solid var(--cm-border);
+  border-radius: 10px;
+  padding: 8px 10px;
+  background: rgba(128, 128, 128, 0.04);
+}
+.cm-school-filter summary {
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  user-select: none;
+}
+.cm-school-filter-list {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 240px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.cm-school-filter-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--school-border, rgba(128, 128, 128, 0.3));
+  background: var(--school-soft, rgba(128, 128, 128, 0.08));
+  color: var(--school-text, inherit);
+}
+.cm-school-filter-item input {
+  margin-top: 2px;
+  flex: none;
+}
+.cm-school-filter-item.is-off {
+  opacity: 0.45;
+  background: transparent;
+}
+
 /* club page header */
 .cm-banner {
   height: 90px; border-radius: 12px; margin-top: 8px;

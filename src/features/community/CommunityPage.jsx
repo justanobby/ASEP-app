@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useLanguage } from '../../i18n/useLanguage';
-import { GROUPS, CLUBS, getGroup, getClub, getClubSchoolId, getSchool, schoolColor } from './communityData';
+import { SCHOOLS, GROUPS, CLUBS, getGroup, getClub, getClubSchoolId, getSchool, schoolColor } from './communityData';
 import { useCommunityData, MAX_POST_LENGTH } from './useCommunityData';
 import { getPosts, getMembers } from './communityPosts';
 import ProfileBar from './ProfileBar';
@@ -48,6 +48,7 @@ export default function CommunityPage() {
   const [scope, setScope] = useState('mine');
   const [announcement, setAnnouncement] = useState('');
   const [clubTab, setClubTab] = useState('mine');
+  const [hiddenSchools, setHiddenSchools] = useState([]);
 
   if (community.status === 'loading') return <p className="cm-muted">{t('community.loading')}</p>;
   if (community.status === 'error') {
@@ -68,8 +69,17 @@ export default function CommunityPage() {
   const mySchoolClubs = community.schoolId
     ? groupClubs.filter((c) => getClubSchoolId(c) === community.schoolId)
     : [];
-  const allClubsList = groupClubs;
+  const allClubsList = groupClubs.filter((c) => {
+    const sid = getClubSchoolId(c);
+    return !sid || !hiddenSchools.includes(sid);
+  });
   const effectiveClubTab = community.schoolId ? clubTab : 'all';
+
+  const toggleSchoolFilter = (id) => {
+    setHiddenSchools((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+    );
+  };
 
   const handlePostAnnouncement = async (e) => {
     e.preventDefault();
@@ -160,6 +170,32 @@ export default function CommunityPage() {
               </div>
             ) : (
               <h2 className="cm-section-title">{t('community.allClubsSection')}</h2>
+            )}
+
+            {effectiveClubTab === 'all' && (
+              <details className="cm-school-filter">
+                <summary>{t('community.filterBySchool')}</summary>
+                <div className="cm-school-filter-list">
+                  {SCHOOLS.map((s) => {
+                    const color = schoolColor(s.id);
+                    const hidden = hiddenSchools.includes(s.id);
+                    return (
+                      <label
+                        key={s.id}
+                        className={hidden ? 'cm-school-filter-item is-off' : 'cm-school-filter-item'}
+                        style={{ '--school-soft': color.soft, '--school-border': color.border, '--school-text': color.text }}
+                      >
+                        <input
+                          type="checkbox"
+                          checked={!hidden}
+                          onChange={() => toggleSchoolFilter(s.id)}
+                        />
+                        <span>{localize(s.name)}</span>
+                      </label>
+                    );
+                  })}
+                </div>
+              </details>
             )}
 
             {effectiveClubTab === 'mine' ? (

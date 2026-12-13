@@ -176,6 +176,7 @@ const vi = {
     clubs: 'Câu lạc bộ',
     mySchoolClubs: 'Câu lạc bộ của trường tôi',
     allClubsSection: 'Tất cả câu lạc bộ',
+    filterBySchool: 'Lọc theo trường',
     noClubsForSchool: 'Chưa có câu lạc bộ nào cho trường của bạn trong nhóm này.',
     otherSchoolClubNote: 'Câu lạc bộ này chưa có ở trường của bạn. Bạn vẫn có thể đọc bài viết từ tất cả các trường.',
     schoolsOffering: 'Các trường có câu lạc bộ này',

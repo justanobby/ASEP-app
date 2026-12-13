@@ -176,6 +176,7 @@ const zhTW = {
     clubs: '社團',
     mySchoolClubs: '我學校的社團',
     allClubsSection: '所有社團',
+    filterBySchool: '依學校篩選',
     noClubsForSchool: '你學校在這個分類中目前還沒有社團。',
     otherSchoolClubNote: '你的學校目前還沒有這個社團，但你仍然可以閱讀所有學校的貼文。',
     schoolsOffering: '有這個社團的學校',

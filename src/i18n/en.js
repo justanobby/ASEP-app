@@ -176,6 +176,7 @@ const en = {
     clubs: 'Clubs',
     mySchoolClubs: "My school's clubs",
     allClubsSection: 'All clubs',
+    filterBySchool: 'Filter by school',
     noClubsForSchool: 'No clubs for your school in this group yet.',
     otherSchoolClubNote: 'This club is not offered at your school yet. You can still read posts from all schools.',
     schoolsOffering: 'Schools with this club',
