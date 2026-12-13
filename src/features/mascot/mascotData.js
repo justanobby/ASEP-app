@@ -1,6 +1,6 @@
 // All mascot content lives here: looks, scripted replies, safety lists.
 // Strings are { en, 'zh-TW' } objects. "{name}" is replaced with the mascot's name when shown.
-const b = (en, zh) => ({ en, 'zh-TW': zh });
+const b = (en, zh, vi = en) => ({ en, 'zh-TW': zh, vi });
 
 export const MASCOTS = [
   { id: 'fox', emoji: '🦊', hue: 28 },

@@ -1,4 +1,4 @@
-const b = (en, zh) => ({ en, 'zh-TW': zh });
+const b = (en, zh, vi = en) => ({ en, 'zh-TW': zh, vi });
 
 // The ids must match the `schools` table in Supabase.
 export const SCHOOLS = [
@@ -343,6 +343,19 @@ export const CLUBS = [
   },
 ];
 
+// Temporary: assign each club to one "home" school for demo/color-coding.
+// Deterministic (stable) by club id so it looks randomized but doesn't jump around.
+// The SCHOOLS list itself is unchanged.
+const _schoolIds = SCHOOLS.map((s) => s.id);
+function _hashId(str) {
+  let h = 0;
+  for (let i = 0; i < str.length; i += 1) h = (h * 31 + str.charCodeAt(i)) | 0;
+  return Math.abs(h);
+}
+for (const club of CLUBS) {
+  club.schoolIds = [_schoolIds[_hashId(club.id) % _schoolIds.length]];
+}
+
 // Cleaned demo events (no fake clubs)
 export const SEED_EVENTS = [];
 
@@ -372,3 +385,24 @@ export function communityUrlForCategory(category) {
   const groupId = CATEGORY_TO_GROUP[category];
   return groupId ? `/community?group=${groupId}` : '/community';
 }
+
+export function getClubSchoolId(club) {
+  return club?.schoolIds?.[0] ?? null;
+}
+
+// Stable color per school for badges/color-coding.
+export function schoolColor(schoolId) {
+  if (!schoolId) {
+    return { hue: 210, soft: 'hsl(210 20% 92%)', border: 'hsl(210 15% 55%)', text: 'hsl(210 25% 30%)' };
+  }
+  let h = 0;
+  for (let i = 0; i < schoolId.length; i += 1) h = (h * 31 + schoolId.charCodeAt(i)) | 0;
+  const hue = ((h % 360) + 360) % 360;
+  return {
+    hue,
+    soft: `hsl(${hue} 70% 93%)`,
+    border: `hsl(${hue} 55% 48%)`,
+    text: `hsl(${hue} 55% 28%)`,
+  };
+}
+

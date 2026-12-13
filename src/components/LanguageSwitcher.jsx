@@ -5,6 +5,7 @@ import { useLanguage } from '../i18n/useLanguage';
 const OPTIONS = [
   { code: 'en', label: 'English' },
   { code: 'zh-TW', label: '繁體中文' },
+  { code: 'vi', label: 'Tiếng Việt' },
 ];
 
 export default function LanguageSwitcher() {

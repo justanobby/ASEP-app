@@ -788,7 +788,7 @@ body {
 @media (max-width: 899px) {
   .cm-side--clubs { order: -1; }
   .cm-side--clubs .cm-club-list { flex-direction: row; overflow-x: auto; padding-bottom: 4px; }
-  .cm-side--clubs .cm-club-row { flex: 0 0 auto; }
+  .cm-side--clubs .cm-club-row { flex: 0 0 260px; max-width: 260px; align-items: flex-start; }
 }
 
 /* pills: group filter and school scope */
@@ -830,14 +830,34 @@ body {
 .cm-club-row {
   display: flex; align-items: center; gap: 10px; padding: 6px 8px;
   border-radius: 10px; text-decoration: none; color: inherit;
+  border: 1px solid transparent;
 }
-.cm-club-row:hover { background: rgba(128, 128, 128, 0.15); }
+.cm-club-row:hover { background: rgba(128, 128, 128, 0.12); }
+.cm-club-row.is-mine {
+  background: var(--school-soft, rgba(128, 128, 128, 0.06));
+  border-color: var(--school-border, rgba(128, 128, 128, 0.25));
+}
 .cm-club-icon, .cm-avatar {
   display: grid; place-items: center; flex: none; border-radius: 50%;
   background: hsl(var(--hue) 60% 90%); border: 2px solid hsl(var(--hue) 70% 50%);
 }
 .cm-club-icon { width: 36px; height: 36px; }
+.cm-club-main { min-width: 0; display: block; }
 .cm-club-name { font-weight: 600; }
+.cm-school-badge {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  font-weight: 600;
+  color: var(--school-text, #444);
+  background: var(--school-soft, rgba(128, 128, 128, 0.12));
+  border: 1px solid var(--school-border, rgba(128, 128, 128, 0.3));
+  max-width: 100%;
+  white-space: normal;
+}
 
 /* club page header */
 .cm-banner {

@@ -1,12 +1,45 @@
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useLanguage } from '../../i18n/useLanguage';
-import { GROUPS, CLUBS, getGroup, getClub } from './communityData';
+import { GROUPS, CLUBS, getGroup, getClub, getClubSchoolId, getSchool, schoolColor } from './communityData';
 import { useCommunityData, MAX_POST_LENGTH } from './useCommunityData';
 import { getPosts, getMembers } from './communityPosts';
 import ProfileBar from './ProfileBar';
 import PostCard from './PostCard';
 import ScopeToggle from './ScopeToggle';
+
+function ClubRow({ club, community, t, localize }) {
+  const count = getMembers(community, club.id).length;
+  const schoolId = getClubSchoolId(club);
+  const school = schoolId ? getSchool(schoolId) : null;
+  const color = schoolColor(schoolId);
+  const isMine = Boolean(community.schoolId && schoolId === community.schoolId);
+
+  return (
+    <Link
+      to={`/community/${club.id}`}
+      className={isMine ? 'cm-club-row is-mine' : 'cm-club-row'}
+      style={{
+        '--hue': getGroup(club.groupId)?.hue ?? 210,
+        '--school-soft': color.soft,
+        '--school-border': color.border,
+        '--school-text': color.text,
+      }}
+    >
+      <span className="cm-club-icon">{club.emoji}</span>
+      <span className="cm-club-main">
+        <span className="cm-club-name">{localize(club.name)}</span>
+        {community.joined.includes(club.id) && ' ✓'}
+        <span className="cm-muted cm-block">{t('community.members', { n: count })}</span>
+        {school && (
+          <span className="cm-school-badge" title={localize(school.name)}>
+            {localize(school.name)}
+          </span>
+        )}
+      </span>
+    </Link>
+  );
+}
 
 export default function CommunityPage() {
   const { t, localize } = useLanguage();
@@ -30,12 +63,11 @@ export default function CommunityPage() {
 
   // Filter posts and clubs by group and school scope
   const posts = getPosts(community, { groupId: groupId || null, scope });
-  const visibleClubs = CLUBS
-    .filter((c) => !groupId || getClub(c.id)?.groupId === groupId)
-    .filter(
-      (c) =>
-        scope === 'all' || !community.schoolId || !c.schoolIds || c.schoolIds.includes(community.schoolId)
-    );
+  const groupClubs = CLUBS.filter((c) => !groupId || getClub(c.id)?.groupId === groupId);
+  const mySchoolClubs = community.schoolId
+    ? groupClubs.filter((c) => getClubSchoolId(c) === community.schoolId)
+    : [];
+  const allClubsList = groupClubs;
 
   const handlePostAnnouncement = async (e) => {
     e.preventDefault();
@@ -106,30 +138,42 @@ export default function CommunityPage() {
         </main>
 
         <aside className="cm-side cm-side--clubs">
+          {community.schoolId && (
+            <section className="cm-card">
+              <h2 className="cm-section-title">{t('community.mySchoolClubs')}</h2>
+              {mySchoolClubs.length === 0 ? (
+                <p className="cm-muted">{t('community.noClubsForSchool')}</p>
+              ) : (
+                <div className="cm-club-list">
+                  {mySchoolClubs.map((club) => (
+                    <ClubRow
+                      key={club.id}
+                      club={club}
+                      community={community}
+                      t={t}
+                      localize={localize}
+                    />
+                  ))}
+                </div>
+              )}
+            </section>
+          )}
+
           <section className="cm-card">
-            <h2 className="cm-section-title">{t('community.clubs')}</h2>
-            {visibleClubs.length === 0 ? (
+            <h2 className="cm-section-title">{t('community.allClubsSection')}</h2>
+            {allClubsList.length === 0 ? (
               <p className="cm-muted">{t('community.noClubsForSchool')}</p>
             ) : (
               <div className="cm-club-list">
-                {visibleClubs.map((club) => {
-                  const count = getMembers(community, club.id).length;
-                  return (
-                    <Link
-                      key={club.id}
-                      to={`/community/${club.id}`}
-                      className="cm-club-row"
-                      style={{ '--hue': getGroup(club.groupId)?.hue ?? 210 }}
-                    >
-                      <span className="cm-club-icon">{club.emoji}</span>
-                      <span>
-                        <span className="cm-club-name">{localize(club.name)}</span>
-                        {community.joined.includes(club.id) && ' ✓'}
-                        <span className="cm-muted cm-block">{t('community.members', { n: count })}</span>
-                      </span>
-                    </Link>
-                  );
-                })}
+                {allClubsList.map((club) => (
+                  <ClubRow
+                    key={club.id}
+                    club={club}
+                    community={community}
+                    t={t}
+                    localize={localize}
+                  />
+                ))}
               </div>
             )}
           </section>
