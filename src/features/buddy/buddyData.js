@@ -4,6 +4,7 @@ const b = (en, zh) => ({ en, 'zh-TW': zh });
 export const MAX_INTERESTS = 5;
 export const MAX_GOALS = 3;
 export const MAX_TIMES = 3;
+export const MAX_MESSAGE_LENGTH = 500;
 
 export const INTERESTS = [
   { id: 'crafts', emoji: '✂️', label: b('Arts & crafts', '手作藝術') },
