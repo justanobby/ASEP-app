@@ -7,7 +7,18 @@ export default function MembersTab({ club, scope, community }) {
   const { schoolId, userId } = community;
 
   const members = getMembers(community, club.id);
-  const visibleSchools = scope === 'mine' ? SCHOOLS.filter((s) => s.id === schoolId) : SCHOOLS;
+
+  // Only show schools that actually offer this club (or all schools if the club has no school list).
+  const clubSchools = club.schoolIds
+    ? SCHOOLS.filter((s) => club.schoolIds.includes(s.id))
+    : SCHOOLS;
+  const visibleSchools = scope === 'mine'
+    ? clubSchools.filter((s) => s.id === schoolId)
+    : clubSchools;
+
+  if (visibleSchools.length === 0) {
+    return <p className="cm-muted">{t('community.noMembers')}</p>;
+  }
 
   return (
     <div>

@@ -5,6 +5,10 @@ import { useLanguage } from '../i18n/useLanguage';
 const OPTIONS = [
   { code: 'en', label: 'English' },
   { code: 'zh-TW', label: '繁體中文' },
+  { code: 'vi', label: 'Tiếng Việt' },
+  { code: 'ko', label: '한국어' },
+  { code: 'id', label: 'Bahasa Indonesia' },
+  { code: 'th', label: 'ไทย' },
 ];
 
 export default function LanguageSwitcher() {
