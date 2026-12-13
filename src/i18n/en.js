@@ -7,6 +7,7 @@ const en = {
     hobbies: 'Hobbies',
     community: 'Community',
     buddy: 'Buddy',
+    checkin: 'Check in',
     settings: 'Settings',
   },
   sections: {
