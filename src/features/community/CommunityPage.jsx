@@ -31,8 +31,11 @@ export default function CommunityPage() {
   // Filter posts and clubs by group and school scope
   const posts = getPosts(community, { groupId: groupId || null, scope });
   const visibleClubs = CLUBS
-    .filter((c) => !groupId || getClub(c.id).groupId === groupId)
-    .filter((c) => scope === 'all' || !community.schoolId || c.schoolIds.includes(community.schoolId));
+    .filter((c) => !groupId || getClub(c.id)?.groupId === groupId)
+    .filter(
+      (c) =>
+        scope === 'all' || !community.schoolId || !c.schoolIds || c.schoolIds.includes(community.schoolId)
+    );
 
   const handlePostAnnouncement = async (e) => {
     e.preventDefault();
@@ -116,7 +119,7 @@ export default function CommunityPage() {
                       key={club.id}
                       to={`/community/${club.id}`}
                       className="cm-club-row"
-                      style={{ '--hue': getGroup(club.groupId).hue }}
+                      style={{ '--hue': getGroup(club.groupId)?.hue ?? 210 }}
                     >
                       <span className="cm-club-icon">{club.emoji}</span>
                       <span>
